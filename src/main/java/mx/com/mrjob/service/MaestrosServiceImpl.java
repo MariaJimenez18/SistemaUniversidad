@@ -115,11 +115,39 @@ public class MaestrosServiceImpl  implements MaestrosService{
 		response.setMessage("No se actualizaron registros");
 		StringBuilder registroinvalido = new StringBuilder();
 		try {
-			
-			
-			
-			
+			if(maestro.getIdMaestro() == null || maestro.getIdMaestro() <=0) {
+				registroinvalido.append("El id del Maestro es obligatorio");	
+			}
+			if(maestro.getNombre() == null || maestro.getNombre().trim().isEmpty()) {
+				registroinvalido.append("El nombre del Maestro es obligatorio");
+			}
+			if(maestro.getApellidoP() == null || maestro.getApellidoP().trim().isEmpty()) {
+				registroinvalido.append("El Apellido Paterno del Maestro es obligatorio");
+			}
+			if(maestro.getAppelidoM() == null || maestro.getAppelidoM().trim().isEmpty()) {
+				registroinvalido.append("El Apellido Materno es Obligatorio");
+			}
+			if(maestro.getEdad()<25) {
+				registroinvalido.append("La edad debe ser mayor a 25");
+			}
+
+	        if (registroinvalido.length() > 0) {
+	            response.setCode(0);
+	            response.setMessage(registroinvalido.toString());
+	            return response;
+	            }
+	        Integer updateMaestro = maestrosRepository.updateMaestro(maestro);
+	        
+	        if(updateMaestro ==1 ) {
+	        	response.setCode(1);
+	        	response.setMessage("Se actualizo correctamente");
+	        }
+	        else {
+	        	response.setCode(0);
+	        	response.setMessage("No se encontro el alumno");
+	        }
 		}
+
 		catch (NullPointerException nullPointerException) {
 			response.setCode(-10);
 			response.setMessage("No se pudo actualizar por algun valor nulo");
@@ -127,6 +155,7 @@ public class MaestrosServiceImpl  implements MaestrosService{
 		catch (Exception exception) {
 			response.setCode(-100);
 			response.setMessage("Error al actualizar los alumnos, verifique");
+			exception.printStackTrace();
 		}
 		
 		return response;
